@@ -1,0 +1,114 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080D17"/>
+      <stop offset=".55" stop-color="#101B2B"/>
+      <stop offset="1" stop-color="#05090F"/>
+    </linearGradient>
+
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0FCFF"/>
+      <stop offset=".35" stop-color="#8CDFFF"/>
+      <stop offset=".7" stop-color="#2879A5"/>
+      <stop offset="1" stop-color="#D9F7FF"/>
+    </linearGradient>
+
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#75F0FF"/>
+      <stop offset="1" stop-color="#0879C9"/>
+    </linearGradient>
+
+    <radialGradient id="glow">
+      <stop stop-color="#087FC2" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#087FC2" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#6CB7D8" stroke-opacity=".09"/>
+    </pattern>
+
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <filter id="textGlow" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#grid)"/>
+  <ellipse cx="830" cy="180" rx="390" ry="210" fill="url(#glow)"/>
+
+  <!-- Decorative circuit lines -->
+  <g stroke="#36BDEB" stroke-opacity=".3" stroke-width="1.5">
+    <path d="M0 70H180L210 100H290"/>
+    <path d="M0 290H150L180 260H270"/>
+    <path d="M1200 65H1060L1025 100H960"/>
+    <path d="M1200 300H1070L1030 260H970"/>
+  </g>
+
+  <g fill="#6DE4FF">
+    <circle cx="180" cy="70" r="3"/>
+    <circle cx="150" cy="290" r="3"/>
+    <circle cx="1060" cy="65" r="3"/>
+    <circle cx="1070" cy="300" r="3"/>
+  </g>
+
+  <!-- 3D hexagonal emblem -->
+  <g transform="translate(850 180)">
+    <polygon points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56"
+      fill="#0B1C2B" stroke="#43D5F6" stroke-width="3"/>
+
+    <polygon points="0,-91 79,-45 79,45 0,91 -79,45 -79,-45"
+      fill="#122E42" stroke="#8BEAFF" stroke-opacity=".7" stroke-width="2"/>
+
+    <path d="M0 -91L79 -45V45L0 91Z" fill="#1D5270" fill-opacity=".4"/>
+    <path d="M0 -91L-79 -45V45L0 91Z" fill="#071522" fill-opacity=".5"/>
+
+    <path d="M0 -91V91M-79 -45L79 45M79 -45L-79 45"
+      stroke="#5DDCFF" stroke-opacity=".45"/>
+
+    <path d="M-35 -30H35V-8H-10V8H28V30H-35"
+      stroke="url(#metal)" stroke-width="10"
+      stroke-linecap="square" stroke-linejoin="bevel"/>
+
+    <path d="M-34 43L0 25L34 43" stroke="#70E8FF" stroke-width="3"/>
+    <circle cx="0" cy="0" r="5" fill="#A9F5FF"/>
+  </g>
+
+  <!-- Title glow -->
+  <text x="91" y="164" font-family="Arial, Helvetica, sans-serif"
+    font-size="76" font-weight="900" letter-spacing="5"
+    fill="#3ACBFF" opacity=".35" filter="url(#textGlow)">OX-HEX</text>
+
+  <!-- Main title -->
+  <text x="86" y="160" font-family="Arial, Helvetica, sans-serif"
+    font-size="76" font-weight="900" letter-spacing="5"
+    fill="url(#metal)">OX-HEX</text>
+
+  <path d="M91 183H490" stroke="url(#cyan)" stroke-width="3"/>
+
+  <text x="92" y="220" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="600" letter-spacing="4"
+    fill="#B9EFFF">BINARY FILE INSPECTOR</text>
+
+  <text x="92" y="258" font-family="Arial, Helvetica, sans-serif"
+    font-size="15" letter-spacing="2" fill="#829EAF">
+    RAW BYTES  /  HEXADECIMAL  /  ASCII
+  </text>
+
+  <g font-family="monospace" font-size="12" fill="#4C9FBD" opacity=".75">
+    <text x="92" y="310">48 65 6C 6C 6F 20 57 6F 72 6C 64</text>
+    <text x="92" y="330">01001111 01011000 00101101 01001000</text>
+  </g>
+
+  <text x="1100" y="335" text-anchor="end"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="11" letter-spacing="3" fill="#54788E">OX-CODEX</text>
+
+  <rect x="1" y="1" width="1198" height="358" rx="17"
+    stroke="#6ADFFF" stroke-opacity=".22"/>
+</svg>
