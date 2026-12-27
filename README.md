@@ -1,38 +1,54 @@
+
 # OX-Hex
 
-\<p align="center">   \<img src="assets/ox-hex-banner.svg" width="100%" alt="OX-Hex"> \</p>
+<p align="center">
+  <img src="assets/ox-hex-banner.svg" width="100%" alt="OX-Hex">
+</p>
 
-\<p align="center">   A small binary file inspector for the command line.   \<br>   Reads raw bytes and displays them in hexadecimal and ASCII. \</p>
+<p align="center">
+  A binary file inspector for the command line.<br>
+  Reads raw bytes and displays hexadecimal values alongside ASCII.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square\&logo=python\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-8A8A8A?style=flat-square](https://img.shields.io/badge/License-MIT-8A8A8A?style=flat-square)">
-&#x20; \<img src="[https://img.shields.io/badge/Version-0.1.0-168AAD?style=flat-square](https://img.shields.io/badge/Version-0.1.0-168AAD?style=flat-square)">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/License-MIT-8A8A8A?style=flat-square">
+  <img src="https://img.shields.io/badge/Version-0.1.0-168AAD?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://github.com/oxcodexx/OX-Hex">
+    <img src="https://img.shields.io/badge/VIEW%20SOURCE-0B1924?style=for-the-badge&logo=github&logoColor=67E8F9" alt="View Source">
+  </a>
+  <a href="https://github.com/oxcodexx/OX-Hex/issues/new">
+    <img src="https://img.shields.io/badge/REPORT%20AN%20ISSUE-0B1924?style=for-the-badge&logo=github&logoColor=67E8F9" alt="Report an Issue">
+  </a>
+  <a href="https://github.com/oxcodexx/OX-Hex/fork">
+    <img src="https://img.shields.io/badge/FORK%20PROJECT-0B1924?style=for-the-badge&logo=github&logoColor=67E8F9" alt="Fork Project">
+  </a>
+</p>
 
 ---
 
 ## About
 
-OX-Hex is a Python command-line tool for looking at the raw contents of a file.
+OX-Hex is a Python command-line tool that shows what's inside a file at the byte level.
 
-Most of the time, we open files through applications that interpret their contents for us. OX-Hex takes a different approach: it reads the actual bytes and displays them as hexadecimal values alongside their ASCII representation.
+Instead of opening a file as normal text, it reads the original bytes and displays them in hexadecimal and ASCII format.
 
-It works with different file types, including Python scripts, text files, images, archives, and other binary files.
+It can inspect different file types, including `.py`, `.txt`, `.jpg`, `.pdf`, and `.zip` files. The file extension doesn't determine how the contents are read.
 
-The idea behind this project is to make it easier to explore how files are stored at the byte level.
+## Features
 
-## What it does
-
-- **Hex output:** Displays each byte as a hexadecimal value.
-- **ASCII view:** Shows readable characters beside the hexadecimal data.
-- **Chunk reading:** Reads a file in smaller pieces instead of loading the entire file into memory.
-- **File information:** Displays the inspected file's size.
-- **Command-line interface:** Works directly from the terminal.
+- **Hexadecimal output** — Displays file bytes as hexadecimal values.
+- **ASCII representation** — Shows printable characters beside their hex values.
+- **Chunk-based reading** — Reads the file in small portions instead of loading everything into memory.
+- **File size** — Displays the size of the inspected file.
+- **Terminal interface** — Simple command-line usage.
 
 ## Example
 
-For a file containing:
+Sample file:
 
 ```text
 hey im omnex
@@ -41,11 +57,11 @@ its working!
 hey binary!!!!
 ```
 
-OX-Hex displays something like this:
+Output:
 
 ```text
 File: sample.txt
-Size: 55.00 B
+Size: 57.00 B
 
 00000000  68 65 79 20 69 6D 20 6F 6D 6E 65 78 0D 0A 68 6F  hey im omnex..ho
 00000010  77 20 61 72 65 20 79 6F 75 0D 0A 69 74 73 20 77  w are you..its w
@@ -53,77 +69,75 @@ Size: 55.00 B
 00000030  61 72 79 21 21 21 21 0D 0A                       ary!!!!..
 ```
 
-The output is divided into three parts:
+The output has three parts:
 
-| Section        | Description                           |
-| -------------- | ------------------------------------- |
-| `00000000`     | Position of the first byte in the row |
-| `68 65 79...`  | Hexadecimal representation            |
-| `hey im omnex` | Readable ASCII characters             |
+| Output | Meaning |
+|---|---|
+| `00000000` | Position of the first byte |
+| `68 65 79...` | Hexadecimal values |
+| `hey im omnex` | ASCII representation |
 
-The `0D 0A` values represent a Windows-style line ending (`CRLF`). Since they aren't printable characters, OX-Hex displays them as dots in the ASCII column.
+The `0D 0A` values represent a Windows-style line ending (`CRLF`). They appear as dots because they are not printable ASCII characters.
 
 ## How it works
 
-OX-Hex is built around a straightforward process.
+**1. Reading the file**
 
-**Reading the file**
-
-The file is opened using Python's binary mode:
+OX-Hex opens files in binary mode:
 
 ```python
 with path.open("rb") as file:
 ```
 
-The `rb` mode reads bytes directly instead of decoding the contents as text.
+The `rb` mode reads the original bytes without decoding them as text.
 
-**Reading in chunks**
+**2. Reading chunks**
 
-Rather than loading the entire file at once, OX-Hex reads a small portion at a time.
+Instead of reading the entire file at once:
 
 ```python
 chunk = file.read(16)
 ```
 
-Each read returns up to 16 bytes. The next read continues from where the previous one stopped.
+It reads up to 16 bytes at a time. The next read continues from the previous position.
 
-**Converting bytes to hexadecimal**
+**3. Hexadecimal conversion**
 
-Python's hexadecimal formatting makes it easy to represent each byte:
+Each byte is formatted as a two-digit hexadecimal value:
 
 ```python
 f"{byte:02X}"
 ```
 
-For example, the character `A` has the hexadecimal value `41`.
+For example, the letter `A` has the hexadecimal value `41`.
 
-**Creating the ASCII representation**
+**4. ASCII conversion**
 
-Printable ASCII characters are displayed normally. Other byte values are replaced with a dot.
+Printable ASCII bytes are converted into characters. Other bytes are displayed as dots:
 
 ```python
 chr(byte) if 32 <= byte <= 126 else "."
 ```
 
-**Tracking the offset**
+**5. Offset calculation**
 
-Every row starts with the position of its first byte. The offset increases by the number of bytes processed in the previous chunk.
+Each row displays the position of its first byte. After processing a chunk, the offset increases by the number of bytes in that chunk.
 
-This makes it possible to follow the file from beginning to end.
+This keeps the displayed positions consistent throughout the file.
 
 ## Installation
 
-You'll need:
+**Requirements**
 
 - Python 3.12 or newer
 - Git
 - pip
 
-Clone the repository and install OX-Hex in editable mode.
+Clone the repository and install it in editable mode.
 
 ### Windows
 
-**PowerShell**
+PowerShell:
 
 ```powershell
 git clone https://github.com/oxcodexx/OX-Hex.git
@@ -137,8 +151,6 @@ python -m pip install -e .
 
 ### Linux
 
-**Terminal**
-
 ```bash
 git clone https://github.com/oxcodexx/OX-Hex.git
 cd OX-Hex
@@ -151,8 +163,6 @@ python -m pip install -e .
 
 ### macOS
 
-**Terminal**
-
 ```bash
 git clone https://github.com/oxcodexx/OX-Hex.git
 cd OX-Hex
@@ -164,8 +174,6 @@ python -m pip install -e .
 ```
 
 ### Termux
-
-**Android**
 
 ```bash
 pkg update
@@ -182,9 +190,9 @@ python -m pip install -e .
 
 ## Usage
 
-Once installed, the `ox-hex` command will be available in your terminal.
+After installation, use the `ox-hex` command.
 
-Inspect a file:
+Inspect a text file:
 
 ```bash
 ox-hex sample.txt
@@ -196,7 +204,7 @@ Inspect a Python file:
 ox-hex main.py
 ```
 
-Other examples:
+Inspect other file types:
 
 ```bash
 ox-hex image.png
@@ -204,7 +212,7 @@ ox-hex archive.zip
 ox-hex document.pdf
 ```
 
-To see the available arguments:
+Show help:
 
 ```bash
 ox-hex --help
@@ -232,47 +240,50 @@ OX-Hex/
 └── .gitignore
 ```
 
-| File             | Purpose                                           |
-| ---------------- | ------------------------------------------------- |
-| `main.py`        | Handles command-line arguments and output         |
-| `file.py`        | Opens and reads files in binary mode              |
-| `dump.py`        | Converts chunks into hexadecimal and ASCII output |
-| `helpers.py`     | Handles file size information and formatting      |
-| `pyproject.toml` | Contains package and installation configuration   |
+| File | Description |
+|---|---|
+| `main.py` | Handles arguments and terminal output |
+| `file.py` | Reads files in binary mode |
+| `dump.py` | Formats hexadecimal and ASCII output |
+| `helpers.py` | Handles file size information |
+| `pyproject.toml` | Package configuration |
+| `assets/` | Project images and visual assets |
 
 ## Open source
 
-OX-Hex is an open-source project released under the MIT License.
+OX-Hex is released under the MIT License.
 
-You are free to read the source code, learn from it, modify it, and build your own version under the terms of the license.
+The source code is public. Anyone can study it, fork it, modify it, or create their own version under the terms of the license.
 
-Want to make an improvement?
+If you want to contribute:
 
-1. Fork this repository on GitHub.
-2. Clone your fork to your computer.
+1. Fork the repository.
+2. Clone your fork.
 3. Make your changes.
-4. Test your changes.
-5. Submit a Pull Request with a short explanation of what you changed.
+4. Test them.
+5. Open a Pull Request if you want to contribute those changes back.
 
-Bug reports and suggestions are welcome too. You can open an Issue on the repository.
+You can also report bugs or suggest improvements through GitHub Issues.
 
-## Development
+## Future development
 
-This is an ongoing project. The current version focuses on basic binary inspection and a simple terminal workflow.
+Some things I'd like to explore in later versions:
 
-Some ideas for future development include:
+- Custom bytes per row.
+- Reading from a specific offset.
+- Limiting the number of bytes displayed.
+- Searching for hexadecimal values.
 
-- Custom bytes-per-row settings.
-- Inspecting files from a specific offset.
-- Limiting how many bytes are displayed.
-- Searching for hexadecimal byte sequences.
-
-These features are planned, not part of the current release.
+These are ideas for future versions, not features available in 0.1.0.
 
 ## License
 
-OX-Hex is distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
-\<p align="center">   \<b>OX-Hex\</b>   \<br>   Developed by OX-CODEX   \<br>\<br>   \<a href="[https://github.com/oxcodexx](https://github.com/oxcodexx)">GitHub\</a> \</p>
+<p align="center">
+  <b>OX-Hex</b><br>
+  Developed by OX-CODEX<br><br>
+  <a href="https://github.com/oxcodexx">GitHub</a>
+</p>
